@@ -50,7 +50,7 @@
       justify-content: center;
     }
 
-    /* Menu Lateral Deslizante (Estilo GitHub Drawer) */
+    /* Menu Lateral Deslizante */
     .overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200;
       display: none; opacity: 0; transition: opacity 0.25s;
@@ -88,20 +88,27 @@
       border-left: 4px solid var(--orange-accent); padding-left: 10px;
     }
 
-    /* Cards do Cardápio */
+    /* Cards do Cardápio com Foto */
     .item-card {
-      background: var(--bg-card); border-radius: 10px; padding: 14px;
+      background: var(--bg-card); border-radius: 12px; padding: 12px;
       margin-bottom: 12px; border: 1px solid #2d2624;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      display: flex; align-items: center; gap: 12px;
     }
-    .item-info h4 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
-    .item-info p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.3; }
+    .item-img {
+      width: 85px; height: 85px; border-radius: 10px;
+      object-fit: cover; flex-shrink: 0;
+      border: 1px solid #3d3432; background: #141212;
+    }
+    .item-info { flex: 1; }
+    .item-info h4 { font-size: 1rem; color: #fff; margin-bottom: 4px; }
+    .item-info p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.3; }
+    .item-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .item-price { font-size: 1.05rem; font-weight: bold; color: var(--yellow-gold); }
 
     .add-btn {
       background: var(--orange-accent); color: #fff; border: none;
-      padding: 10px 14px; border-radius: 8px; font-weight: bold;
-      cursor: pointer; white-space: nowrap; font-size: 0.9rem;
+      padding: 8px 12px; border-radius: 8px; font-weight: bold;
+      cursor: pointer; white-space: nowrap; font-size: 0.85rem;
     }
     .add-btn:active { transform: scale(0.96); }
 
@@ -153,7 +160,7 @@
     .remove-item { color: #ff6b6b; background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 4px 8px; }
     .form-group { margin-top: 14px; }
     .form-group label { display: block; font-size: 0.85rem; color: var(--yellow-gold); margin-bottom: 5px; }
-    .form-group input, .form-group textarea {
+    .form-group input {
       width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #3d3432;
       background: #141212; color: #fff; font-size: 0.95rem;
     }
