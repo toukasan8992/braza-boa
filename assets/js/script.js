@@ -4,7 +4,8 @@ const itensMenu = {
     { id: 2, name: "Jantinha de Frango", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 13.90, img: "" },
     { id: 3, name: "Jantinha de Coração", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 13.90, img: "assets/img/coracao-janta.png" },
     { id: 4, name: "Jantinha de Frango c/ Bacon", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 15.90, img: "assets/img/frangocbacon-jantinha.png" },
-    { id: 5, name: "Jantinha de Linguiça", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 14.90, img: "assets/img/linguiça-jantinha.png" }
+    { id: 5, name: "Jantinha de Linguiça", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 14.90, img: "assets/img/linguiça-jantinha.png" },
+    { id: 11, name: "Jantinha de Tulipinha", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 13.90, img: "assets/img/tulipinha-janta.png" }
   ],
   espetinho: [
     { id: 6, name: "Espetinho de Carne", desc: "Macio, com toque agridoce suave.", price: 10.90, img: "assets/img/carne.png" },
@@ -133,18 +134,19 @@ document.getElementById('btnWpp').onclick = () => {
     return;
   }
 
-  let msg = `*NOVO PEDIDO - BRAZA BOA* 🔥\n\n*Cliente:* ${nome}\n*Endereço:* ${end}\n`;
+  let msg = `*NOVO PEDIDO - BRAZA BOA*\n\n*Cliente:* ${nome}\n*Endereço:* ${end}\n`;
   if (comp) msg += `*Complemento:* ${comp}\n`;
   msg += `\n*ITENS DO PEDIDO:*\n`;
 
   carrinho.forEach(i => {
-    msg += `• 1x ${i.name} _(${i.ponto})_ - R$ ${i.price.toFixed(2).replace('.', ',')}\n`;
+    msg += `- 1x ${i.name} (${i.ponto}) - R$ ${i.price.toFixed(2).replace('.', ',')}\n`;
   });
 
   const total = carrinho.reduce((s, i) => s + i.price, 0);
-  msg += `\n*Total: R$ ${total.toFixed(2).replace('.', ',')}*\n_(Taxa de entrega a confirmar)_`;
+  msg += `\n*Total: R$ ${total.toFixed(2).replace('.', ',')}*\n(Taxa de entrega a confirmar)`;
 
-  window.open(`https://wa.me{encodeURIComponent(msg)}`, '_blank');
+  const url = `https://whatsapp.com{encodeURIComponent(msg)}`;
+  window.location.href = url;
 };
 
 montarCardapio();
