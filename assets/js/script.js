@@ -169,5 +169,3 @@ document.getElementById('btnWpp').onclick = () => {
 
 montarCardapio();
 
-
-montarCardapio();
