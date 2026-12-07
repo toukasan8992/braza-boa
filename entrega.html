@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrega - BRAZA BOA</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    body {
+      padding-bottom: 30px;
+    }
+
+    .entrega-container {
+      max-width: 550px;
+      margin: 25px auto;
+      padding: 0 16px;
+    }
+
+    .entrega-titulo {
+      color: #facc15;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .entrega-subtitulo {
+      color: #a8a29e;
+      margin-bottom: 20px;
+      font-size: .9rem;
+    }
+
+    .campo {
+      margin-bottom: 15px;
+    }
+
+    .campo label {
+      display: block;
+      color: #facc15;
+      font-weight: 700;
+      font-size: .85rem;
+      margin-bottom: 6px;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 13px;
+      background: #0f0d0c;
+      border: 1px solid #3f3532;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .pagamento {
+      background: #191514;
+      border: 1px solid #3f3532;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pagamento input {
+      accent-color: #f97316;
+      width: 19px;
+      height: 19px;
+    }
+
+    .gps-btn {
+      width: 100%;
+      padding: 14px;
+      background: #29211e;
+      color: #facc15;
+      border: 1px solid #f97316;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: .95rem;
+      margin: 10px 0;
+    }
+
+    .finalizar-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #b91c1c, #f97316);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: 18px;
+    }
+
+    .voltar {
+      display: block;
+      text-align: center;
+      color: #facc15;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+
+    #gpsStatus {
+      color: #4ade80;
+      font-size: .85rem;
+      margin-bottom: 12px;
+    }
+
+    #mensagem {
+      color: #facc15;
+      margin-top: 12px;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="assets/img/carne-jantinha.png" alt="BRAZA BOA">
+    <div>
+      <h1>BRAZA BOA</h1>
+      <span>Seu pedido, do nosso jeito!</span>
+    </div>
+  </div>
+</header>
+
+<main class="entrega-container">
+
+  <h2 class="entrega-titulo">Finalizar pedido</h2>
+  <p class="entrega-subtitulo">
+    Informe seus dados para receber seu pedido.
+  </p>
+
+  <form id="formEntrega">
+
+    <div class="campo">
+      <label for="nome">Seu nome *</label>
+      <input id="nome" type="text" required placeholder="Digite seu nome">
+    </div>
+
+    <div class="campo">
+      <label for="telefone">WhatsApp *</label>
+      <input id="telefone" type="tel" required placeholder="(66) 99999-9999">
+    </div>
+
+    <div class="campo">
+      <label for="cep">CEP *</label>
+      <input id="cep" type="text" required placeholder="00000-000">
+    </div>
+
+    <div class="campo">
+      <label for="rua">Rua / Avenida *</label>
+      <input id="rua" type="text" required placeholder="Nome da rua">
+    </div>
+
+    <div class="campo">
+      <label for="numero">Número da casa *</label>
+      <input id="numero" type="text" required placeholder="Número">
+    </div>
+
+    <div class="campo">
+      <label for="complemento">Complemento / Referência</label>
+      <input id="complemento" type="text" placeholder="Casa, bairro, ponto de referência">
+    </div>
+
+    <h3 style="color:#facc15; margin:22px 0 12px;">
+      Localização GPS obrigatória
+    </h3>
+
+    <button type="button" class="gps-btn" id="gpsBtn">
+      📍 Compartilhar minha localização
+    </button>
+
+    <p id="gpsStatus">Localização ainda não compartilhada.</p>
+
+    <h3 style="color:#facc15; margin:22px 0 12px;">
+      Forma de pagamento
+    </h3>
+
+    <label class="pagamento">
+      <input type="radio" name="pagamento" value="pix" required>
+      <span>💠 PIX</span>
+    </label>
+
+    <label class="pagamento">
+      <input type="radio" name="pagamento" value="cash" required>
+      <span>💵 Dinheiro na entrega</span>
+    </label>
+
+    <div class="campo" id="trocoCampo" style="display:none;">
+      <label for="troco">Precisa de troco para quanto?</label>
+      <input id="troco" type="text" placeholder="Ex.: R$ 100,00">
+    </div>
+
+    <button type="submit" class="finalizar-btn">
+      CONTINUAR COM PEDIDO
+    </button>
+
+    <p id="mensagem"></p>
+
+  </form>
+
+  <a href="index.html" class="voltar">← Voltar ao cardápio</a>
+
+</main>
+
+<script>
+  let latitude = null;
+  let longitude = null;
+
+  const gpsBtn = document.getElementById("gpsBtn");
+  const gpsStatus = document.getElementById("gpsStatus");
+  const trocoCampo = document.getElementById("trocoCampo");
+
+  gpsBtn.addEventListener("click", function() {
+
+    if (!navigator.geolocation) {
+      gpsStatus.textContent = "Seu navegador não permite GPS.";
+      return;
+    }
+
+    gpsBtn.textContent = "Buscando localização...";
+
+    navigator.geolocation.getCurrentPosition(
+      function(position) {
+        latitude = position.coords.latitude;
+        longitude = position.coords.longitude;
+
+        gpsStatus.textContent = "✓ Localização compartilhada com sucesso!";
+        gpsBtn.textContent = "✓ Localização recebida";
+      },
+      function() {
+        gpsStatus.textContent =
+          "Não foi possível obter a localização. Permita o acesso ao GPS.";
+        gpsBtn.textContent = "Tentar novamente";
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15000
+      }
+    );
+  });
+
+  document.querySelectorAll('input[name="pagamento"]').forEach(function(item) {
+    item.addEventListener("change", function() {
+      trocoCampo.style.display =
+        this.value === "cash" ? "block" : "none";
+    });
+  });
+
+  document.getElementById("formEntrega").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (latitude === null || longitude === null) {
+      alert("Compartilhe sua localização GPS antes de continuar.");
+      return;
+    }
+
+    const pedido = {
+      nome: document.getElementById("nome").value.trim(),
+      telefone: document.getElementById("telefone").value.trim(),
+      cep: document.getElementById("cep").value.trim(),
+      rua: document.getElementById("rua").value.trim(),
+      numero: document.getElementById("numero").value.trim(),
+      complemento: document.getElementById("complemento").value.trim(),
+      latitude: latitude,
+      longitude: longitude,
+      pagamento: document.querySelector('input[name="pagamento"]:checked').value,
+      troco: document.getElementById("troco").value.trim()
+    };
+
+    sessionStorage.setItem("dadosEntrega", JSON.stringify(pedido));
+
+    document.getElementById("mensagem").textContent =
+      "Dados salvos! Próxima etapa: confirmar seu pedido.";
+
+    // A integração com o Supabase e o pagamento PIX
+    // será adicionada na próxima etapa.
+  });
+</script>
+
+</body>
+</html>
