@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Braza Boa - Jantinha & Espetinhos</title>
+  <style>
+    :root {
+      --bg-dark: #141212;
+      --bg-card: #1f1b1a;
+      --red-primary: #8b1815;
+      --orange-accent: #f37021;
+      --yellow-gold: #f5b921;
+      --text-light: #f8f5f2;
+      --text-muted: #b5aba6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-light); padding-bottom: 90px; }
+
+    /* Cabeçalho */
+    header {
+      background-color: #0d0c0c;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--red-primary);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--orange-accent); }
+    .brand h1 { font-size: 1.2rem; color: var(--yellow-gold); letter-spacing: 1px; }
+    .brand span { font-size: 0.75rem; color: var(--text-muted); display: block; }
+
+    /* Botão Menu 3 Pontinhos */
+    .menu-btn {
+      background: var(--bg-card);
+      border: 1px solid #332c2a;
+      color: var(--text-light);
+      font-size: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Menu Lateral Deslizante (Estilo GitHub Drawer) */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200;
+      display: none; opacity: 0; transition: opacity 0.25s;
+    }
+    .overlay.active { display: block; opacity: 1; }
+
+    .drawer {
+      position: fixed; top: 0; right: -280px; width: 270px; height: 100%;
+      background: #181515; z-index: 201; padding: 20px;
+      transition: right 0.3s ease; border-left: 1px solid #332c2a;
+      display: flex; flex-direction: column;
+    }
+    .drawer.active { right: 0; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #332c2a; padding-bottom: 12px; }
+    .drawer-header h3 { color: var(--yellow-gold); font-size: 1.1rem; }
+    .close-btn { background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; }
+    .drawer-nav { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .drawer-nav button {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-light); padding: 12px 14px; border-radius: 8px;
+      font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    }
+    .drawer-nav button:hover, .drawer-nav button.active {
+      background: var(--red-primary); color: #fff; font-weight: bold;
+    }
+
+    /* Conteúdo Principal */
+    main { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-title {
+      font-size: 1.3rem; color: var(--yellow-gold); margin-bottom: 14px;
+      border-left: 4px solid var(--orange-accent); padding-left: 10px;
+    }
+
+    /* Cards do Cardápio */
+    .item-card {
+      background: var(--bg-card); border-radius: 10px; padding: 14px;
+      margin-bottom: 12px; border: 1px solid #2d2624;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .item-info h4 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
+    .item-info p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.3; }
+    .item-price { font-size: 1.05rem; font-weight: bold; color: var(--yellow-gold); }
+
+    .add-btn {
+      background: var(--orange-accent); color: #fff; border: none;
+      padding: 10px 14px; border-radius: 8px; font-weight: bold;
+      cursor: pointer; white-space: nowrap; font-size: 0.9rem;
+    }
+    .add-btn:active { transform: scale(0.96); }
+
+    /* Sobre Nós */
+    .about-box { background: var(--bg-card); padding: 18px; border-radius: 10px; line-height: 1.6; color: var(--text-light); border: 1px solid #2d2624; }
+    .about-box p { margin-bottom: 12px; font-size: 0.95rem; }
+
+    /* Em breve (Bebidas e Sobremesas) */
+    .empty-box { background: var(--bg-card); padding: 24px; border-radius: 10px; text-align: center; color: var(--text-muted); border: 1px dashed #3d3432; }
+
+    /* Modal Ponto da Carne */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 300;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: var(--bg-card); width: 100%; max-width: 400px;
+      border-radius: 12px; padding: 20px; border: 1px solid var(--orange-accent);
+    }
+    .modal-content h3 { color: var(--yellow-gold); margin-bottom: 6px; }
+    .modal-content p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .point-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .point-option {
+      display: flex; align-items: center; gap: 10px; background: #141212;
+      padding: 12px; border-radius: 8px; border: 1px solid #332c2a; cursor: pointer;
+    }
+    .point-option input { accent-color: var(--orange-accent); width: 18px; height: 18px; }
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-cancel { flex: 1; padding: 12px; background: #332c2a; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+    .btn-confirm { flex: 2; padding: 12px; background: var(--orange-accent); color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+    /* Barra Fixa do Carrinho */
+    .cart-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--red-primary); padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 150; box-shadow: 0 -4px 12px rgba(0,0,0,0.5); cursor: pointer;
+    }
+    .cart-bar.hidden { display: none; }
+    .cart-bar span { font-weight: bold; font-size: 1rem; }
+
+    /* Modal do Carrinho / Finalizar Pedido */
+    .cart-modal-content { max-height: 90vh; overflow-y: auto; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #332c2a; padding: 10px 0; font-size: 0.9rem;
+    }
+    .remove-item { color: #ff6b6b; background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 4px 8px; }
+    .form-group { margin-top: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--yellow-gold); margin-bottom: 5px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #3d3432;
+      background: #141212; color: #fff; font-size: 0.95rem;
+    }
+    .whatsapp-btn {
+      width: 100%; background: #25d366; color: #000; font-weight: bold;
+      border: none; padding: 14px; border-radius: 8px; font-size: 1rem;
+      margin-top: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="brand">
+      <img src="assets/img/logo.png" alt="Logo Braza Boa" onerror="this.style.display='none'">
+      <div>
+        <h1>BRAZA BOA</h1>
+        <span>Barra do Garças - MT</span>
+      </div>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir Menu">⋮</button>
+  </header>
+
+  <!-- Menu Lateral Deslizante -->
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h3>CARDÁPIO</h3>
+      <button class="close-btn" onclick="toggleMenu()">✕</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><button class="active" onclick="showSection('jantinha', this)">🍛 Jantinha Completa</button></li>
+      <li><button onclick="showSection('espetinho', this)">🍢 Espetinho</button></li>
+      <li><button onclick="showSection('bebidas', this)">🥤 Bebidas</button></li>
+      <li><button onclick="showSection('sobremesas', this)">🍮 Sobremesas</button></li>
+      <li><button onclick="showSection('sobre', this)">🔥 Sobre Nós</button></li>
+    </ul>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main>
+    <!-- Seção Jantinha Completa -->
+    <section id="jantinha" class="section active">
+      <h2 class="section-title">Jantinha Completa</h2>
+      <div id="lista-jantinha"></div>
+    </section>
+
+    <!-- Seção Espetinho -->
+    <section id="espetinho" class="section">
+      <h2 class="section-title">Espetinho (Avulso)</h2>
+      <div id="lista-espetinho"></div>
+    </section>
+
+    <!-- Seção Bebidas -->
+    <section id="bebidas" class="section">
+      <h2 class="section-title">Bebidas</h2>
+      <div class="empty-box" id="lista-bebidas">
+        Em breve novidades geladas por aqui!
+      </div>
+    </section>
+
+    <!-- Seção Sobremesas -->
+    <section id="sobremesas" class="section">
+      <h2 class="section-title">Sobremesas</h2>
+      <div class="empty-box" id="lista-sobremesas">
+        Em breve deliciosas sobremesas!
+      </div>
+    </section>
+
+    <!-- Seção Sobre Nós -->
+    <section id="sobre" class="section">
+      <h2 class="section-title">Sobre Nós — Braza Boa</h2>
+      <div class="about-box">
