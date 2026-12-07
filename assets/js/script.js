@@ -124,6 +124,7 @@ function removerItem(idx) {
   else abrirCarrinho();
 }
 
+
 document.getElementById('btnWpp').onclick = () => {
   const nome = document.getElementById('cliName').value.trim();
   const end = document.getElementById('cliAddr').value.trim();
@@ -134,8 +135,19 @@ document.getElementById('btnWpp').onclick = () => {
     return;
   }
 
-  let msg = `*NOVO PEDIDO - BRAZA BOA*\n\n*Cliente:* ${nome}\n*Endereço:* ${end}\n`;
-  if (comp) msg += `*Complemento:* ${comp}\n`;
+  if (carrinho.length === 0) {
+    alert("Seu carrinho está vazio!");
+    return;
+  }
+
+  let msg = `*NOVO PEDIDO - BRAZA BOA*\n\n`;
+  msg += `*Cliente:* ${nome}\n`;
+  msg += `*Endereço:* ${end}\n`;
+
+  if (comp) {
+    msg += `*Complemento:* ${comp}\n`;
+  }
+
   msg += `\n*ITENS DO PEDIDO:*\n`;
 
   carrinho.forEach(i => {
@@ -143,10 +155,19 @@ document.getElementById('btnWpp').onclick = () => {
   });
 
   const total = carrinho.reduce((s, i) => s + i.price, 0);
-  msg += `\n*Total: R$ ${total.toFixed(2).replace('.', ',')}*\n(Taxa de entrega a confirmar)`;
 
-  const url = `https://whatsapp.com{encodeURIComponent(msg)}`;
+  msg += `\n*Total: R$ ${total.toFixed(2).replace('.', ',')}*\n`;
+  msg += `(Taxa de entrega a confirmar)`;
+
+  // Número do WhatsApp da BRAZA BOA
+  const fone = "5566992194538";
+
+  const url = "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg);
+
   window.location.href = url;
 };
+
+montarCardapio();
+
 
 montarCardapio();
