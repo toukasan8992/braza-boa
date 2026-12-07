@@ -4,208 +4,188 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Braza Boa • Jantinha & Espetinhos</title>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #0f0d0c;
-      --bg-surface: #1b1716;
-      --bg-elevated: #26201e;
-      --red-primary: #a61c18;
-      --orange-fire: #f37021;
-      --gold-accent: #f5b921;
-      --text-main: #ffffff;
-      --text-secondary: #b8aea9;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #0f0d0c; color: #fff; padding-bottom: 95px; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg-dark); color: var(--text-main); padding-bottom: 100px; }
-
-    /* Cabeçalho Fixo */
     header {
-      background: rgba(15, 13, 12, 0.95);
-      backdrop-filter: blur(10px);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid var(--border-subtle);
+      background: #161312; padding: 12px 16px; display: flex; align-items: center;
+      justify-content: space-between; position: sticky; top: 0; z-index: 100;
+      border-bottom: 2px solid #a61c18;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img {
-      width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--orange-fire); box-shadow: 0 0 12px rgba(243, 112, 33, 0.4);
-    }
-    .brand h1 { font-size: 1.15rem; font-weight: 800; color: var(--gold-accent); letter-spacing: 0.5px; line-height: 1.1; }
-    .brand span { font-size: 0.72rem; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
-    .status-dot { width: 8px; height: 8px; background: #25d366; border-radius: 50%; display: inline-block; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #f37021; }
+    .brand h1 { font-size: 1.15rem; color: #f5b921; font-weight: 800; }
+    .brand span { font-size: 0.75rem; color: #4ade80; display: block; font-weight: 600; }
 
-    /* Botão 3 Pontinhos */
     .menu-btn {
-      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
-      color: var(--text-main); font-size: 1.4rem; width: 42px; height: 42px;
-      border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      background: #241e1c; border: 1px solid #3d3432; color: #fff; font-size: 1.5rem;
+      width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
     }
 
-    /* Banner Hero Chamativo */
-    .hero-banner {
-      background: linear-gradient(135deg, #4a0e0c 0%, #1b1716 60%, #2d1409 100%);
-      margin: 14px 16px;
-      padding: 20px;
-      border-radius: 18px;
-      border: 1px solid rgba(243, 112, 33, 0.3);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    .hero {
+      background: linear-gradient(135deg, #59100d 0%, #1c1615 70%, #331609 100%);
+      margin: 14px 16px; padding: 18px; border-radius: 16px;
+      border: 1px solid rgba(243, 112, 33, 0.4); box-shadow: 0 6px 20px rgba(0,0,0,0.4);
     }
-    .hero-badge {
-      display: inline-block; background: rgba(245, 185, 33, 0.15);
-      color: var(--gold-accent); font-size: 0.72rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
-      border: 1px solid rgba(245, 185, 33, 0.3);
-    }
-    .hero-banner h2 { font-size: 1.35rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
-    .hero-banner p { font-size: 0.85rem; color: var(--text-secondary); }
+    .hero small { background: #f37021; color: #fff; padding: 3px 9px; border-radius: 12px; font-weight: 700; font-size: 0.7rem; }
+    .hero h2 { font-size: 1.25rem; margin: 8px 0 4px; color: #fff; }
+    .hero p { font-size: 0.85rem; color: #d6ccc7; }
 
-    /* Barra Rápida de Categorias */
-    .quick-tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 12px;
-      scrollbar-width: none;
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 12px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: #1c1817; color: #b8aea9; border: 1px solid #332b29;
+      padding: 8px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
     }
-    .quick-tabs::-webkit-scrollbar { display: none; }
-    .tab-pill {
-      background: var(--bg-surface); color: var(--text-secondary);
-      border: 1px solid var(--border-subtle); padding: 8px 16px;
-      border-radius: 25px; font-size: 0.85rem; font-weight: 600;
-      white-space: nowrap; cursor: pointer; transition: all 0.2s;
-    }
-    .tab-pill.active {
-      background: linear-gradient(90deg, var(--red-primary), var(--orange-fire));
-      color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(243, 112, 33, 0.35);
-    }
+    .tab-btn.active { background: linear-gradient(90deg, #a61c18, #f37021); color: #fff; border-color: transparent; }
 
-    /* Menu Lateral Deslizante (3 pontinhos) */
-    .overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200;
-      display: none; backdrop-filter: blur(3px);
-    }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; display: none; }
     .overlay.active { display: block; }
     .drawer {
-      position: fixed; top: 0; right: -280px; width: 270px; height: 100%;
-      background: #161312; z-index: 201; padding: 22px;
-      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      border-left: 1px solid var(--border-subtle);
+      position: fixed; top: 0; right: -270px; width: 260px; height: 100%;
+      background: #171413; z-index: 201; padding: 20px; transition: right 0.25s ease;
+      border-left: 1px solid #332b29;
     }
     .drawer.active { right: 0; }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
-    .drawer-header h3 { color: var(--gold-accent); font-size: 1rem; letter-spacing: 1px; }
-    .close-btn { background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; }
-    .drawer-nav { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .drawer-nav button {
-      width: 100%; text-align: left; background: transparent; border: none;
-      color: var(--text-main); padding: 12px 14px; border-radius: 10px;
-      font-size: 0.95rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid #332b29; }
+    .drawer-top h3 { color: #f5b921; font-size: 1rem; }
+    .close-btn { background: none; border: none; color: #aaa; font-size: 1.5rem; cursor: pointer; }
+    .drawer-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .drawer-list button {
+      width: 100%; text-align: left; background: transparent; border: none; color: #fff;
+      padding: 12px; border-radius: 10px; font-size: 0.95rem; cursor: pointer;
     }
-    .drawer-nav button.active { background: var(--red-primary); font-weight: 700; }
+    .drawer-list button.active { background: #a61c18; font-weight: 700; }
 
-    /* Conteúdo Principal */
-    main { max-width: 600px; margin: 0 auto; padding: 0 16px; }
-    .section { display: none; animation: fadeIn 0.25s ease; }
-    .section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .container { max-width: 600px; margin: 0 auto; padding: 0 16px; }
+    .sec { display: none; }
+    .sec.active { display: block; }
+    .sec-title { font-size: 1.2rem; color: #f5b921; margin: 6px 0 14px; border-left: 4px solid #f37021; padding-left: 10px; }
 
-    .section-title {
-      font-size: 1.2rem; font-weight: 700; color: var(--gold-accent);
-      margin: 8px 0 14px; display: flex; align-items: center; gap: 8px;
+    .card {
+      background: #1b1716; border-radius: 14px; padding: 12px; margin-bottom: 12px;
+      border: 1px solid #2e2725; display: flex; align-items: center; gap: 12px;
     }
-    .section-title::before {
-      content: ''; width: 4px; height: 20px; background: var(--orange-fire); border-radius: 4px;
-    }
-
-    /* Cards de Produtos Modernos */
-    .item-card {
-      background: var(--bg-surface); border-radius: 16px; padding: 12px;
-      margin-bottom: 12px; border: 1px solid var(--border-subtle);
-      display: flex; align-items: center; gap: 14px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-    }
-    .item-img {
-      width: 92px; height: 92px; border-radius: 12px;
-      object-fit: cover; flex-shrink: 0;
-      border: 1px solid rgba(245, 185, 33, 0.2);
-    }
-    .item-info { flex: 1; min-width: 0; }
-    .item-info h4 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .item-info p { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.35; }
-    .item-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .item-price { font-size: 1.05rem; font-weight: 800; color: var(--gold-accent); }
-
+    .card img { width: 88px; height: 88px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid #3d3432; }
+    .card-body { flex: 1; }
+    .card-body h4 { font-size: 1rem; margin-bottom: 4px; color: #fff; }
+    .card-body p { font-size: 0.8rem; color: #b8aea9; margin-bottom: 10px; line-height: 1.3; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 1.05rem; font-weight: 800; color: #f5b921; }
     .add-btn {
-      background: linear-gradient(90deg, var(--orange-fire), #d9580c);
-      color: #fff; border: none; padding: 8px 14px; border-radius: 10px;
-      font-weight: 700; cursor: pointer; font-size: 0.82rem;
-      box-shadow: 0 3px 10px rgba(243, 112, 33, 0.3);
-    }
-    .add-btn:active { transform: scale(0.95); }
-
-    /* Sobre Nós e Vazios */
-    .about-box {
-      background: var(--bg-surface); padding: 20px; border-radius: 16px;
-      line-height: 1.65; color: var(--text-main); border: 1px solid var(--border-subtle);
-    }
-    .about-box p { margin-bottom: 14px; font-size: 0.92rem; color: #e2dcd9; }
-    .empty-box {
-      background: var(--bg-surface); padding: 32px 20px; border-radius: 16px;
-      text-align: center; color: var(--text-secondary); border: 1px dashed rgba(255,255,255,0.15);
+      background: #f37021; color: #fff; border: none; padding: 8px 13px;
+      border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
 
-    /* Modais */
+    .box { background: #1b1716; padding: 18px; border-radius: 14px; border: 1px solid #2e2725; line-height: 1.6; font-size: 0.92rem; color: #e5dfdc; }
+    .box p { margin-bottom: 12px; }
+
     .modal {
       position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 300;
       display: none; align-items: flex-end; justify-content: center;
     }
     .modal.active { display: flex; }
-    .modal-content {
-      background: var(--bg-surface); width: 100%; max-width: 500px;
-      border-radius: 22px 22px 0 0; padding: 24px 20px;
-      border-top: 2px solid var(--orange-fire);
-      animation: slideUp 0.25s ease;
+    .modal-box {
+      background: #1b1716; width: 100%; max-width: 500px; border-radius: 20px 20px 0 0;
+      padding: 22px 18px; border-top: 2px solid #f37021; max-height: 88vh; overflow-y: auto;
     }
-    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-
-    .modal-content h3 { color: var(--gold-accent); font-size: 1.15rem; margin-bottom: 4px; }
-    .modal-content p { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px; }
-    .point-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-    .point-option {
-      display: flex; align-items: center; gap: 12px; background: var(--bg-dark);
-      padding: 14px; border-radius: 12px; border: 1px solid var(--border-subtle);
-      cursor: pointer; font-weight: 500; font-size: 0.95rem;
+    .modal-box h3 { color: #f5b921; margin-bottom: 4px; }
+    .modal-box p { color: #b8aea9; font-size: 0.85rem; margin-bottom: 14px; }
+    .radio-lbl {
+      display: flex; align-items: center; gap: 10px; background: #110e0d;
+      padding: 13px; border-radius: 10px; border: 1px solid #332b29; margin-bottom: 8px; cursor: pointer;
     }
-    .point-option input { accent-color: var(--orange-fire); width: 20px; height: 20px; }
-    .modal-actions { display: flex; gap: 10px; }
-    .btn-cancel { flex: 1; padding: 14px; background: var(--bg-elevated); color: #fff; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; }
-    .btn-confirm { flex: 2; padding: 14px; background: var(--orange-fire); color: #fff; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+    .radio-lbl input { accent-color: #f37021; width: 18px; height: 18px; }
+    .modal-btns { display: flex; gap: 10px; margin-top: 14px; }
+    .btn-gray { flex: 1; padding: 13px; background: #2e2725; color: #fff; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .btn-orange { flex: 2; padding: 13px; background: #f37021; color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
 
-    /* Barra Flutuante do Carrinho */
     .cart-bar {
-      position: fixed; bottom: 14px; left: 16px; right: 16px; max-width: 568px; margin: 0 auto;
-      background: linear-gradient(90deg, var(--red-primary), #c9241e);
-      padding: 15px 20px; border-radius: 16px;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 150; box-shadow: 0 8px 25px rgba(166, 28, 24, 0.6); cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.15);
+      position: fixed; bottom: 12px; left: 14px; right: 14px; max-width: 572px; margin: 0 auto;
+      background: linear-gradient(90deg, #a61c18, #cc2621); padding: 15px 18px;
+      border-radius: 14px; display: flex; justify-content: space-between; align-items: center;
+      z-index: 150; box-shadow: 0 6px 20px rgba(0,0,0,0.6); cursor: pointer; font-weight: 700;
     }
     .cart-bar.hidden { display: none; }
-    .cart-bar span { font-weight: 700; font-size: 0.95rem; }
 
-    /* Carrinho Interno */
-    .cart-modal-content { max-height: 88vh; overflow-y: auto; }
-    .cart-item {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--border-subtle); padding: 12px 0; font-size: 0.9rem;
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #332b29; font-size: 0.9rem; }
+    .del-btn { background: none; border: none; color: #ff6b6b; font-size: 1.1rem; cursor: pointer; padding: 4px 8px; }
+    .field { margin-top: 12px; }
+    .field label { display: block; font-size: 0.82rem; color: #f5b921; margin-bottom: 5px; font-weight: 600; }
+    .field input { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #3d3432; background: #110e0d; color: #fff; font-size: 0.92rem; }
+    .wpp-btn {
+      width: 100%; background: #25d366; color: #052e16; font-weight: 800; border: none;
+      padding: 14px; border-radius: 12px; font-size: 1rem; margin-top: 16px; cursor: pointer;
     }
-    .remove-item { color: #ff6b6b; background: rgba(255,107,107,0.1); border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; padding: 6px 10px; }
-    .form-group { margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="assets/img/logo.png" alt="Logo" onerror="this.style.display='none'">
+      <div>
+        <h1>BRAZA BOA</h1>
+        <span>● Aberto • Barra do Garças - MT</span>
+      </div>
+    </div>
+    <button class="menu-btn" id="btnMenu">⋮</button>
+  </header>
+
+  <div class="hero">
+    <small>🔥 DIRETO DA BRASA</small>
+    <h2>Jantinha caprichada a partir de R$ 13,90!</h2>
+    <p>Arroz soltinho, mandioca cozida, vinagrete e farofa crocante.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-sec="jantinha">🍛 Jantinha Completa</button>
+    <button class="tab-btn" data-sec="espetinho">🍢 Espetinhos</button>
+    <button class="tab-btn" data-sec="bebidas">🥤 Bebidas</button>
+    <button class="tab-btn" data-sec="sobremesas">🍮 Sobremesas</button>
+    <button class="tab-btn" data-sec="sobre">🔥 Sobre Nós</button>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-top">
+      <h3>MENU BRAZA BOA</h3>
+      <button class="close-btn" id="btnCloseMenu">✕</button>
+    </div>
+    <ul class="drawer-list">
+      <li><button class="active" data-sec="jantinha">🍛 Jantinha Completa</button></li>
+      <li><button data-sec="espetinho">🍢 Espetinho</button></li>
+      <li><button data-sec="bebidas">🥤 Bebidas</button></li>
+      <li><button data-sec="sobremesas">🍮 Sobremesas</button></li>
+      <li><button data-sec="sobre">🔥 Sobre Nós</button></li>
+    </ul>
+  </aside>
+
+  <div class="container">
+    <section id="jantinha" class="sec active">
+      <h2 class="sec-title">Jantinha Completa</h2>
+      <div id="lista-jantinha"></div>
+    </section>
+
+    <section id="espetinho" class="sec">
+      <h2 class="sec-title">Espetinho (Avulso)</h2>
+      <div id="lista-espetinho"></div>
+    </section>
+
+    <section id="bebidas" class="sec">
+      <h2 class="sec-title">Bebidas</h2>
+      <div class="box" style="text-align:center;">🥤 Em breve novidades geladas por aqui!</div>
+    </section>
+
+    <section id="sobremesas" class="sec">
+      <h2 class="sec-title">Sobremesas</h2>
+      <div class="box" style="text-align:center;">🍮 Em breve deliciosas sobremesas!</div>
+    </section>
+
+    <section id="sobre" class="sec">
+      <h2 class="sec-title">Sobre Nós — Braza Boa</h2>
+      <div class="box">
+        <p>O <strong>Braza Boa</strong> nasceu de uma mudança de vida e de uma paixão em comum: cozinhar bem. Recém-chegados a <strong>Barra do Garças</strong>, escolhemos esta cidade como o nosso novo lar e o lugar ideal para realizar um sonho antigo — levar comida caseira de verdade, saborosa e bem servida para a mesa das famílias daqui.</p>
+        <p>Acreditamos que comer bem não precisa custar caro. Por isso, trabalhamos todos os dias para entregar jantinhas fresquinhas, preparadas no capricho e com aquele gostinho de brasa, mantendo sempre um preço justo, a partir de <strong>R$ 13,00</strong>.</p>
