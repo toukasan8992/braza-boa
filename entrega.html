@@ -8,9 +8,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
 
   <style>
-    body {
-      padding-bottom: 30px;
-    }
+    body { padding-bottom: 30px; }
 
     .entrega-container {
       max-width: 550px;
@@ -24,15 +22,7 @@
       margin-bottom: 8px;
     }
 
-    .entrega-subtitulo {
-      color: #a8a29e;
-      margin-bottom: 20px;
-      font-size: .9rem;
-    }
-
-    .campo {
-      margin-bottom: 15px;
-    }
+    .campo { margin-bottom: 15px; }
 
     .campo label {
       display: block;
@@ -52,45 +42,81 @@
       font-size: 1rem;
     }
 
+    .gps-btn, .finalizar-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: .95rem;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .gps-btn {
+      background: #29211e;
+      color: #facc15;
+      border: 1px solid #f97316;
+    }
+
+    .finalizar-btn {
+      background: linear-gradient(90deg, #b91c1c, #f97316);
+      color: white;
+      margin-top: 18px;
+    }
+
     .pagamento {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       background: #191514;
       border: 1px solid #3f3532;
       padding: 14px;
       border-radius: 12px;
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .pagamento input {
-      accent-color: #f97316;
       width: 19px;
       height: 19px;
+      accent-color: #f97316;
     }
 
-    .gps-btn {
-      width: 100%;
-      padding: 14px;
-      background: #29211e;
-      color: #facc15;
-      border: 1px solid #f97316;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: .95rem;
-      margin: 10px 0;
-    }
-
-    .finalizar-btn {
-      width: 100%;
-      padding: 15px;
-      background: linear-gradient(90deg, #b91c1c, #f97316);
-      border: none;
+    .resumo {
+      background: #191514;
+      border: 1px solid #3f3532;
       border-radius: 12px;
-      color: white;
+      padding: 15px;
+      margin: 20px 0;
+      line-height: 1.8;
+    }
+
+    .resumo h3 { color: #facc15; margin-bottom: 10px; }
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .total {
+      color: #facc15;
+      font-size: 1.2rem;
       font-weight: 800;
-      font-size: 1rem;
-      margin-top: 18px;
+      border-top: 1px solid #3f3532;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+
+    .status {
+      color: #4ade80;
+      font-size: .85rem;
+      margin: 8px 0;
+    }
+
+    .aviso {
+      color: #facc15;
+      font-size: .9rem;
+      margin: 10px 0;
     }
 
     .voltar {
@@ -100,18 +126,6 @@
       margin-top: 20px;
       text-decoration: none;
     }
-
-    #gpsStatus {
-      color: #4ade80;
-      font-size: .85rem;
-      margin-bottom: 12px;
-    }
-
-    #mensagem {
-      color: #facc15;
-      margin-top: 12px;
-      font-size: .9rem;
-    }
   </style>
 </head>
 
@@ -119,7 +133,9 @@
 
 <header>
   <div class="brand">
-    <img src="assets/img/carne-jantinha.png" alt="BRAZA BOA">
+    <img src="assets/img/logo.png"
+         alt="BRAZA BOA"
+         onerror="this.style.display='none'">
     <div>
       <h1>BRAZA BOA</h1>
       <span>Seu pedido, do nosso jeito!</span>
@@ -130,9 +146,34 @@
 <main class="entrega-container">
 
   <h2 class="entrega-titulo">Finalizar pedido</h2>
-  <p class="entrega-subtitulo">
+  <p style="color:#a8a29e;">
     Informe seus dados para receber seu pedido.
   </p>
+
+  <div class="resumo">
+    <h3>🛒 Seu pedido</h3>
+    <div id="listaPedido">Carregando pedido...</div>
+
+    <div class="resumo-linha">
+      <span>Produtos:</span>
+      <strong id="valorProdutos">R$ 0,00</strong>
+    </div>
+
+    <div class="resumo-linha">
+      <span>Distância:</span>
+      <strong id="distancia">Aguardando GPS</strong>
+    </div>
+
+    <div class="resumo-linha">
+      <span>Entrega:</span>
+      <strong id="valorEntrega">A calcular</strong>
+    </div>
+
+    <div class="resumo-linha total">
+      <span>Total:</span>
+      <strong id="valorTotal">A calcular</strong>
+    </div>
+  </div>
 
   <form id="formEntrega">
 
@@ -163,18 +204,21 @@
 
     <div class="campo">
       <label for="complemento">Complemento / Referência</label>
-      <input id="complemento" type="text" placeholder="Casa, bairro, ponto de referência">
+      <input id="complemento" type="text"
+             placeholder="Casa, bairro, ponto de referência">
     </div>
 
-    <h3 style="color:#facc15; margin:22px 0 12px;">
-      Localização GPS obrigatória
+    <h3 style="color:#facc15; margin:22px 0 10px;">
+      📍 Localização obrigatória
     </h3>
 
     <button type="button" class="gps-btn" id="gpsBtn">
-      📍 Compartilhar minha localização
+      Compartilhar minha localização
     </button>
 
-    <p id="gpsStatus">Localização ainda não compartilhada.</p>
+    <p class="status" id="gpsStatus">
+      Localização ainda não compartilhada.
+    </p>
 
     <h3 style="color:#facc15; margin:22px 0 12px;">
       Forma de pagamento
@@ -182,24 +226,24 @@
 
     <label class="pagamento">
       <input type="radio" name="pagamento" value="pix" required>
-      <span>💠 PIX</span>
+      💠 PIX
     </label>
 
     <label class="pagamento">
       <input type="radio" name="pagamento" value="cash" required>
-      <span>💵 Dinheiro na entrega</span>
+      💵 Dinheiro na entrega
     </label>
 
     <div class="campo" id="trocoCampo" style="display:none;">
-      <label for="troco">Precisa de troco para quanto?</label>
+      <label for="troco">Troco para quanto?</label>
       <input id="troco" type="text" placeholder="Ex.: R$ 100,00">
     </div>
 
-    <button type="submit" class="finalizar-btn">
-      CONTINUAR COM PEDIDO
-    </button>
+    <p class="aviso" id="aviso"></p>
 
-    <p id="mensagem"></p>
+    <button type="submit" class="finalizar-btn" id="btnConfirmar">
+      CONFIRMAR DADOS DA ENTREGA
+    </button>
 
   </form>
 
@@ -208,78 +252,315 @@
 </main>
 
 <script>
-  let latitude = null;
-  let longitude = null;
+  // ENDEREÇO DA LOJA
+  const ENDERECO_LOJA =
+    "Rua Buriti, 88, Jardim Pitaluga, Barra do Garças, Mato Grosso, Brasil";
 
-  const gpsBtn = document.getElementById("gpsBtn");
-  const gpsStatus = document.getElementById("gpsStatus");
-  const trocoCampo = document.getElementById("trocoCampo");
+  const DISTANCIA_MAXIMA = 15;
 
-  gpsBtn.addEventListener("click", function() {
+  let latitudeCliente = null;
+  let longitudeCliente = null;
+  let distanciaKm = null;
+  let taxaEntrega = null;
+  let loja = null;
 
-    if (!navigator.geolocation) {
-      gpsStatus.textContent = "Seu navegador não permite GPS.";
+  const dinheiro = valor =>
+    Number(valor).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+  // RECUPERA O PEDIDO DO CARRINHO
+  const pedido = JSON.parse(
+    sessionStorage.getItem("pedidoBrazaBoa") || "null"
+  );
+
+  const itens = pedido?.itens || [];
+
+  function nomeItem(item) {
+    return item.name || item.nome || item.product_name || "Produto";
+  }
+
+  function quantidadeItem(item) {
+    return Number(item.qtd || item.quantity || item.quantidade || 1);
+  }
+
+  function precoItem(item) {
+    return Number(item.price || item.unit_price || 0);
+  }
+
+  const totalProdutos = itens.reduce((soma, item) => {
+    return soma + quantidadeItem(item) * precoItem(item);
+  }, 0);
+
+  function mostrarPedido() {
+    const lista = document.getElementById("listaPedido");
+
+    if (!itens.length) {
+      lista.textContent = "Carrinho vazio. Volte ao cardápio.";
+      document.getElementById("btnConfirmar").disabled = true;
       return;
     }
 
-    gpsBtn.textContent = "Buscando localização...";
+    lista.innerHTML = itens.map(item => `
+      <div class="resumo-linha">
+        <span>${quantidadeItem(item)}x ${nomeItem(item)}</span>
+        <strong>${dinheiro(quantidadeItem(item) * precoItem(item))}</strong>
+      </div>
+    `).join("");
+
+    document.getElementById("valorProdutos").textContent =
+      dinheiro(totalProdutos);
+  }
+
+  // LOCALIZA A LOJA PELO ENDEREÇO
+  async function localizarLoja() {
+    if (loja) return loja;
+
+    const url =
+      "https://photon.komoot.io/api/?limit=5&lang=pt&q=" +
+      encodeURIComponent(ENDERECO_LOJA);
+
+    const resposta = await fetch(url);
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível localizar a loja.");
+    }
+
+    const dados = await resposta.json();
+    const resultados = dados.features || [];
+
+    if (!resultados.length) {
+      throw new Error("Endereço da loja não encontrado.");
+    }
+
+    // Usa o primeiro resultado encontrado pelo serviço de mapas.
+    const resultado = resultados[0];
+    const coordenadas = resultado.geometry.coordinates;
+
+    loja = {
+      longitude: Number(coordenadas[0]),
+      latitude: Number(coordenadas[1])
+    };
+
+    const p = resultado.properties || {};
+    const enderecoEncontrado = [
+      p.name,
+      p.street,
+      p.housenumber,
+      p.district,
+      p.city,
+      p.state
+    ].filter(Boolean).join(", ");
+
+    console.log("Resultado da localização da loja:", enderecoEncontrado);
+
+    return loja;
+  }
+
+  // CALCULA A ROTA DE CARRO
+  async function calcularRota() {
+    const origem = await localizarLoja();
+
+    const url =
+      `https://router.project-osrm.org/route/v1/driving/` +
+      `${origem.longitude},${origem.latitude};` +
+      `${longitudeCliente},${latitudeCliente}?overview=false`;
+
+    const resposta = await fetch(url);
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível calcular a rota.");
+    }
+
+    const dados = await resposta.json();
+
+    if (dados.code !== "Ok" || !dados.routes?.length) {
+      throw new Error("Rota não encontrada.");
+    }
+
+    return dados.routes[0].distance / 1000;
+  }
+
+  // CALCULA A TAXA
+  function calcularTaxa(km) {
+    if (km > DISTANCIA_MAXIMA) return null;
+
+    if (km <= 4) return 5;
+
+    return 5 + ((km - 4) * 2);
+  }
+
+  // ATUALIZA OS VALORES NA TELA
+  function atualizarValores() {
+    document.getElementById("distancia").textContent =
+      distanciaKm.toFixed(2).replace(".", ",") + " km";
+
+    if (taxaEntrega === null) {
+      document.getElementById("valorEntrega").textContent =
+        "Indisponível";
+
+      document.getElementById("valorTotal").textContent =
+        "Fora da área de entrega";
+
+      document.getElementById("aviso").textContent =
+        "Não entregamos acima de 15 km da loja.";
+
+      document.getElementById("btnConfirmar").disabled = true;
+      return;
+    }
+
+    document.getElementById("valorEntrega").textContent =
+      dinheiro(taxaEntrega);
+
+    document.getElementById("valorTotal").textContent =
+      dinheiro(totalProdutos + taxaEntrega);
+
+    document.getElementById("aviso").textContent =
+      "Taxa calculada pela rota de carro.";
+
+    document.getElementById("btnConfirmar").disabled = false;
+  }
+
+  // BOTÃO GPS
+  document.getElementById("gpsBtn").addEventListener("click", function() {
+    const botao = this;
+
+    if (!navigator.geolocation) {
+      alert("Seu navegador não permite localização GPS.");
+      return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "Buscando localização...";
 
     navigator.geolocation.getCurrentPosition(
-      function(position) {
-        latitude = position.coords.latitude;
-        longitude = position.coords.longitude;
+      async function(posicao) {
+        latitudeCliente = posicao.coords.latitude;
+        longitudeCliente = posicao.coords.longitude;
 
-        gpsStatus.textContent = "✓ Localização compartilhada com sucesso!";
-        gpsBtn.textContent = "✓ Localização recebida";
+        document.getElementById("gpsStatus").textContent =
+          "GPS recebido. Calculando distância...";
+
+        try {
+          distanciaKm = await calcularRota();
+          taxaEntrega = calcularTaxa(distanciaKm);
+
+          atualizarValores();
+
+          document.getElementById("gpsStatus").textContent =
+            "✓ Localização recebida e rota calculada.";
+
+          botao.textContent = "✓ Localização recebida";
+
+        } catch (erro) {
+          console.error(erro);
+
+          document.getElementById("gpsStatus").textContent =
+            "Não foi possível calcular a rota. Tente novamente.";
+
+          alert(erro.message);
+          botao.textContent = "Tentar novamente";
+
+        } finally {
+          botao.disabled = false;
+        }
       },
+
       function() {
-        gpsStatus.textContent =
-          "Não foi possível obter a localização. Permita o acesso ao GPS.";
-        gpsBtn.textContent = "Tentar novamente";
+        document.getElementById("gpsStatus").textContent =
+          "Permita o acesso à localização no navegador.";
+
+        botao.textContent = "Tentar novamente";
+        botao.disabled = false;
       },
+
       {
         enableHighAccuracy: true,
-        timeout: 15000
+        timeout: 20000,
+        maximumAge: 0
       }
     );
   });
 
-  document.querySelectorAll('input[name="pagamento"]').forEach(function(item) {
+  // PAGAMENTO E TROCO
+  document.querySelectorAll('input[name="pagamento"]').forEach(item => {
     item.addEventListener("change", function() {
-      trocoCampo.style.display =
+      document.getElementById("trocoCampo").style.display =
         this.value === "cash" ? "block" : "none";
     });
   });
 
+  // CONFIRMAÇÃO DOS DADOS
   document.getElementById("formEntrega").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    if (latitude === null || longitude === null) {
-      alert("Compartilhe sua localização GPS antes de continuar.");
+    if (!itens.length) {
+      alert("Seu carrinho está vazio.");
       return;
     }
 
-    const pedido = {
+    if (latitudeCliente === null || taxaEntrega === null) {
+      alert("Compartilhe sua localização e calcule a entrega primeiro.");
+      return;
+    }
+
+    if (distanciaKm > DISTANCIA_MAXIMA) {
+      alert("Seu endereço está fora da nossa área de entrega.");
+      return;
+    }
+
+    const pagamento = document.querySelector(
+      'input[name="pagamento"]:checked'
+    );
+
+    if (!pagamento) {
+      alert("Escolha uma forma de pagamento.");
+      return;
+    }
+
+    const dados = {
       nome: document.getElementById("nome").value.trim(),
       telefone: document.getElementById("telefone").value.trim(),
       cep: document.getElementById("cep").value.trim(),
       rua: document.getElementById("rua").value.trim(),
       numero: document.getElementById("numero").value.trim(),
       complemento: document.getElementById("complemento").value.trim(),
-      latitude: latitude,
-      longitude: longitude,
-      pagamento: document.querySelector('input[name="pagamento"]:checked').value,
-      troco: document.getElementById("troco").value.trim()
+
+      latitude: latitudeCliente,
+      longitude: longitudeCliente,
+
+      distancia_km: distanciaKm,
+      taxa_entrega: taxaEntrega,
+      valor_produtos: totalProdutos,
+      valor_total: totalProdutos + taxaEntrega,
+
+      pagamento: pagamento.value,
+      troco: document.getElementById("troco").value.trim(),
+
+      itens: itens
     };
 
-    sessionStorage.setItem("dadosEntrega", JSON.stringify(pedido));
+    sessionStorage.setItem(
+      "dadosEntrega",
+      JSON.stringify(dados)
+    );
 
-    document.getElementById("mensagem").textContent =
-      "Dados salvos! Próxima etapa: confirmar seu pedido.";
+    sessionStorage.setItem(
+      "pedidoBrazaBoaCompleto",
+      JSON.stringify(dados)
+    );
 
-    // A integração com o Supabase e o pagamento PIX
-    // será adicionada na próxima etapa.
+    alert(
+      "Dados da entrega salvos!\n\n" +
+      "Produtos: " + dinheiro(totalProdutos) + "\n" +
+      "Entrega: " + dinheiro(taxaEntrega) + "\n" +
+      "Total: " + dinheiro(dados.valor_total) +
+      "\n\nPróxima etapa: integração do pagamento."
+    );
   });
+
+  mostrarPedido();
 </script>
 
 </body>
