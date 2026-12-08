@@ -494,13 +494,29 @@
     );
   });
 
-  // PAGAMENTO E TROCO
-  document.querySelectorAll('input[name="pagamento"]').forEach(item => {
-    item.addEventListener("change", function() {
-      document.getElementById("trocoCampo").style.display =
-        this.value === "cash" ? "block" : "none";
-    });
-  });
+  // PAGAMENTO, CPF E TROCO
+function atualizarCamposPagamento() {
+  const pagamento = document.querySelector(
+    'input[name="pagamento"]:checked'
+  );
+
+  const ehPix = pagamento?.value === "pix";
+  const ehDinheiro = pagamento?.value === "cash";
+
+  document.getElementById("cpfCampo").style.display =
+    ehPix ? "block" : "none";
+
+  document.getElementById("cpf").required = ehPix;
+
+  document.getElementById("trocoCampo").style.display =
+    ehDinheiro ? "block" : "none";
+}
+
+document.querySelectorAll('input[name="pagamento"]').forEach(item => {
+  item.addEventListener("change", atualizarCamposPagamento);
+});
+
+atualizarCamposPagamento();
 
   // CONFIRMAÇÃO DOS DADOS
   document.getElementById("formEntrega").addEventListener("submit", function(event) {
