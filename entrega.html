@@ -526,7 +526,6 @@ atualizarCamposPagamento();
       alert("Seu carrinho está vazio.");
       return;
     }
-
     
 
     if (distanciaKm > DISTANCIA_MAXIMA) {
@@ -538,10 +537,21 @@ atualizarCamposPagamento();
       'input[name="pagamento"]:checked'
     );
 
-    if (!pagamento) {
+if (!pagamento) {
       alert("Escolha uma forma de pagamento.");
       return;
-    }
+}
+    
+    const cpf = document.getElementById("cpf").value.replace(/\D/g, "");
+
+if (pagamento.value === "pix" && cpf.length !== 11) {
+  alert("Digite um CPF válido com 11 números.");
+  
+  document.getElementById("cpf").focus();
+  return;
+}
+
+    
 
     const dados = {
       nome: document.getElementById("nome").value.trim(),
@@ -560,6 +570,7 @@ atualizarCamposPagamento();
       valor_total: totalProdutos + taxaEntrega,
 
       pagamento: pagamento.value,
+      cpf: pagamento.value === "pix" ? cpf : "",
       troco: document.getElementById("troco").value.trim(),
 
       itens: itens
