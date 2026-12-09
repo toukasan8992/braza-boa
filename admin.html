@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administração - BRAZA BOA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #100d0b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+h1, h2 { color: #facc15; }
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+}
+.card {
+  background: #211a17;
+  border: 1px solid #49372d;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #665047;
+  background: #100d0b;
+  color: white;
+}
+button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #f97316;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px 0;
+}
+button:disabled { opacity: .5; }
+.entregue { background: #166534; }
+.sair { background: #991b1b; }
+.status { color: #facc15; }
+#painel { display: none; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🍖 BRAZA BOA</h1>
+<h2>Painel administrativo</h2>
+
+<div class="card" id="login">
+  <h2>Entrar</h2>
+  <input id="email" type="email"
+    placeholder="E-mail do administrador">
+  <input id="senha" type="password"
+    placeholder="Sua senha">
+  <button id="btnLogin">ENTRAR NO PAINEL</button>
+  <p id="mensagem"></p>
+</div>
+
+<div id="painel">
+  <p id="usuario"></p>
+  <button onclick="carregarPedidos()">ATUALIZAR PEDIDOS</button>
+  <button class="sair" id="btnSair">SAIR</button>
+  <div id="listaPedidos"></div>
+</div>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+  "https://rufwhwgvybwckzdcgegt.supabase.co";
+
+// Cole aqui a mesma Publishable key corrigida
+// que está funcionando no entrega.html.
+const SUPABASE_KEY = "sb_publishable_-E2tR_0AMVIzGv7JBiGtNw_Rvab7vt4";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const EMAIL_ADMIN = "acodedigitalbrasil@gmail.com";
+
+const login = document.getElementById("login");
+const painel = document.getElementById("painel");
+const mensagem = document.getElementById("mensagem");
+
+document.getElementById("btnLogin").onclick = async function() {
+  mensagem.textContent = "Verificando acesso...";
+
+  const email = document.getElementById("email").value.trim();
+  const senha = document.getElementById("senha").value;
+
+  if (email.toLowerCase() !== EMAIL_ADMIN) {
+    mensagem.textContent = "E-mail não autorizado.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password: senha
+  });
+
+  if (error) {
+    mensagem.textContent = "Erro no login: " + error.message;
+    return;
+  }
+
+  await verificarLogin();
+};
+
+async function verificarLogin() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) return;
+
+  const email = data.session.user.email;
+
+  if (email.toLowerCase() !== EMAIL_ADMIN) {
+    await supabaseClient.auth.signOut();
+    mensagem.textContent = "Acesso não autorizado.";
+    return;
+  }
+
+  login.style.display = "none";
+  painel.style.display = "block";
+  document.getElementById("usuario").textContent =
+    "Administrador: " + email;
+
+  carregarPedidos();
+}
+
+document.getElementById("btnSair").onclick = async function() {
+  await supabaseClient.auth.signOut();
+  location.reload();
+};
+
+async function carregarPedidos() {
+  const lista = document.getElementById("listaPedidos");
+  lista.innerHTML = "<p>Carregando pedidos...</p>";
+
+  const { data: pedidos, error } = await supabaseClient
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    lista.innerHTML = "<p>Erro ao buscar pedidos: " +
+      error.message + "</p>";
+    return;
+  }
+
+  if (!pedidos || pedidos.length === 0) {
+    lista.innerHTML = "<p>Nenhum pedido encontrado.</p>";
+    return;
+  }
+
+  const { data: itens, error: erroItens } = await supabaseClient
+    .from("order_items")
+    .select("*");
+
+  if (erroItens) {
+    lista.innerHTML = "<p>Erro ao buscar produtos: " +
+      erroItens.message + "</p>";
+    return;
+  }
+
+  lista.innerHTML = "";
+
+  pedidos.forEach(pedido => {
+    const itensPedido = (itens || []).filter(
+      item => item.order_id === pedido.id
+    );
+
+    const produtos = itensPedido.map(item => `
+      <p>
+        ${item.quantity}x ${item.product_name}
+        — R$ ${Number(item.unit_price).toFixed(2).replace(".", ",")}
+      </p>
+    `).join("");
+
+    const status = pedido.order_status || "Não informado";
+    const entregue = status === "delivered";
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h2>Pedido #${pedido.id}</h2>
+      <p><b>Cliente:</b> ${pedido.customer_name || ""}</p>
+      <p><b>Telefone:</b> ${pedido.customer_phone || ""}</p>
+      <p><b>Endereço:</b>
+        ${pedido.street || ""}, ${pedido.house_number || ""}
+      </p>
+      <p><b>Complemento:</b> ${pedido.complement || ""}</p>
+      <p><b>Pagamento:</b> ${pedido.payment_method || ""}</p>
+      <hr>
+      <h3>Produtos</h3>
+      ${produtos || "<p>Sem itens cadastrados.</p>"}
+      <hr>
+      <p><b>Total:</b> R$ ${
+        Number(pedido.total || 0).toFixed(2).replace(".", ",")
+      }</p>
+      <p class="status"><b>Status:</b> ${status}</p>
+      <button class="entregue" ${entregue ? "disabled" : ""}>
+        ${entregue ? "PEDIDO ENTREGUE ✓" : "MARCAR COMO ENTREGUE"}
+      </button>
+    `;
+
+    const botao = card.querySelector("button");
+
+    if (!entregue) {
+      botao.onclick = () => marcarEntregue(pedido.id, botao);
+    }
+
+    lista.appendChild(card);
+  });
+}
+
+async function marcarEntregue(id, botao) {
+  if (!confirm("Confirma que este pedido foi entregue?")) return;
+
+  botao.disabled = true;
+  botao.textContent = "Atualizando...";
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({ order_status: "delivered" })
+    .eq("id", id);
+
+  if (error) {
+    alert("Erro ao atualizar: " + error.message);
+    botao.disabled = false;
+    botao.textContent = "MARCAR COMO ENTREGUE";
+    return;
+  }
+
+  alert("Pedido marcado como entregue!");
+  carregarPedidos();
+}
+
+verificarLogin();
+</script>
+</body>
+</html>
