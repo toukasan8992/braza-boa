@@ -600,22 +600,54 @@ if (pagamento.value === "pix" && cpf.length !== 11) {
       itens: itens
     };
 
-    sessionStorage.setItem(
-      "dadosEntrega",
-      JSON.stringify(dados)
-    );
+    
+sessionStorage.setItem(
+  "dadosEntrega",
+  JSON.stringify(dados)
+);
 
-    sessionStorage.setItem(
-      "pedidoBrazaBoaCompleto",
-      JSON.stringify(dados)
-    );
+sessionStorage.setItem(
+  "pedidoBrazaBoaCompleto",
+  JSON.stringify(dados)
+);
 
-    alert(
-      "Dados da entrega salvos!\n\n" +
-      "Produtos: " + dinheiro(totalProdutos) + "\n" +
-      "Entrega: " + dinheiro(taxaEntrega) + "\n" +
-      "Total: " + dinheiro(dados.valor_total) +
-      "\n\nPróxima etapa: integração do pagamento."
+const listaItens = itens.map(item => {
+  const nome = item.name || item.nome || item.product_name || "Produto";
+  const qtd = Number(item.qtd || item.quantity || item.quantidade || 1);
+  const preco = Number(item.price || item.unit_price || 0);
+
+  return `• ${qtd}x ${nome} — ${dinheiro(qtd * preco)}`;
+}).join("\n");
+
+const formaPagamento =
+  pagamento.value === "pix"
+    ? "PIX (combinar pagamento pelo WhatsApp)"
+    : "Dinheiro";
+
+const mensagem =
+  `🍖 *NOVO PEDIDO - BRAZA BOA*\n\n` +
+  `👤 Cliente: ${dados.nome}\n` +
+  `📱 Telefone: ${dados.telefone}\n\n` +
+  `📍 Endereço: ${dados.rua}, ${dados.numero}\n` +
+  `🏠 Complemento: ${dados.complemento || "Não informado"}\n` +
+  `CEP: ${dados.cep}\n` +
+  `📌 Localização: https://www.google.com/maps?q=${dados.latitude},${dados.longitude}\n\n` +
+  `🛒 *PEDIDO:*\n${listaItens}\n\n` +
+  `Produtos: ${dinheiro(dados.valor_produtos)}\n` +
+  `Entrega: ${dinheiro(dados.taxa_entrega)}\n` +
+  `💰 *TOTAL: ${dinheiro(dados.valor_total)}*\n\n` +
+  `💳 Pagamento: ${formaPagamento}\n` +
+  (pagamento.value === "cash" && dados.troco
+    ? `Troco para: ${dados.troco}\n`
+    : "") +
+  `\nAguardando confirmação do pedido!`;
+
+const linkWhatsApp =
+  "https://wa.me/5566992194538?text=" +
+  encodeURIComponent(mensagem);
+
+window.location.href = linkWhatsApp;
+
     );
   });
 
