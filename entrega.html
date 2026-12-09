@@ -220,7 +220,7 @@
     </div>
 
     <h3 style="color:#facc15; margin:22px 0 10px;">
-      📍 Localização (opcional)
+      📍 Localização (obrigatório*)
     </h3>
 
     <button type="button" class="gps-btn" id="gpsBtn">
@@ -273,7 +273,10 @@
   let longitudeCliente = null;
   let distanciaKm = null;
   let taxaEntrega = null;
-  let loja = null;
+  let loja = {
+  latitude: -15.8666085,
+  longitude: -52.2673578
+};
 
   const dinheiro = valor =>
     Number(valor).toLocaleString("pt-BR", {
