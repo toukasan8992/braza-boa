@@ -1,1 +1,286 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avalie e ganhe - BRAZA BOA</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      background: #171717;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+      padding: 28px 22px;
+      background: #252525;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    h1 { color: #ff8c00; }
+
+    .premio {
+      background: #352814;
+      border: 1px solid #ff9800;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 20px 0;
+    }
+
+    .desconto {
+      color: #ffae00;
+      font-size: 36px;
+      font-weight: bold;
+    }
+
+    .estrelas {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 25px 0;
+    }
+
+    .estrela {
+      background: none;
+      border: none;
+      color: #777;
+      font-size: 40px;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .estrela.ativa { color: #ffb000; }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid #555;
+      background: #333;
+      color: white;
+      font-size: 16px;
+    }
+
+    button.acao {
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: #ff8c00;
+      color: #171717;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .5; }
+
+    #resultado {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      background: #17351f;
+      border-radius: 12px;
+    }
+
+    #codigoCupom {
+      display: block;
+      margin: 15px 0;
+      padding: 12px;
+      background: #111;
+      border: 1px dashed #ffb000;
+      color: #ffb000;
+      font-size: 20px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    #mensagem { margin-top: 15px; }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <h1>🔥 BRAZA BOA</h1>
+    <h2>Avalie seu pedido!</h2>
+
+    <div class="premio">
+      <div class="desconto">10% OFF</div>
+      <strong>Avalie e ganhe um cupom!</strong>
+      <p>Para seu próximo pedido acima de R$ 30,00, incluindo a entrega.</p>
+    </div>
+
+    <p>Como foi sua experiência?</p>
+
+    <div class="estrelas">
+      <button class="estrela" data-nota="1">★</button>
+      <button class="estrela" data-nota="2">★</button>
+      <button class="estrela" data-nota="3">★</button>
+      <button class="estrela" data-nota="4">★</button>
+      <button class="estrela" data-nota="5">★</button>
+    </div>
+
+    <textarea id="comentario"
+      maxlength="500"
+      placeholder="Deixe um breve comentário (opcional)..."></textarea>
+
+    <button class="acao" id="enviar">
+      ENVIAR AVALIAÇÃO E GANHAR CUPOM
+    </button>
+
+    <div id="resultado">
+      <h2>🎉 Você ganhou!</h2>
+      <p>Seu cupom de desconto é:</p>
+      <span id="codigoCupom"></span>
+      <p>10% de desconto no próximo pedido acima de R$ 30,00, incluindo a entrega.</p>
+      <button class="acao" id="copiar">COPIAR CUPOM</button>
+      <button class="acao" id="compartilhar">COMPARTILHAR</button>
+    </div>
+
+    <div id="mensagem"></div>
+  </main>
+
+  <script>
+    const SUPABASE_URL =
+      "https://rufwhwgvybwckzdcgegt.supabase.co";
+
+    // COLE A MESMA CHAVE PUBLISHABLE DO entrega.html
+    const SUPABASE_KEY = "sb_publishable_-E2tR_0AMVIzGv7JBiGtNw_RVab7vt4";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const pedidoId =
+      new URLSearchParams(window.location.search).get("pedido");
+
+    let nota = 0;
+    let cupomGerado = "";
+
+    const mensagem = document.getElementById("mensagem");
+    const botaoEnviar = document.getElementById("enviar");
+    const estrelas = document.querySelectorAll(".estrela");
+
+    if (!pedidoId) {
+      botaoEnviar.disabled = true;
+      mensagem.textContent = "Link de avaliação inválido.";
+    }
+
+    estrelas.forEach(botao => {
+      botao.addEventListener("click", () => {
+        nota = Number(botao.dataset.nota);
+
+        estrelas.forEach(estrela => {
+          estrela.classList.toggle(
+            "ativa",
+            Number(estrela.dataset.nota) <= nota
+          );
+        });
+      });
+    });
+
+    botaoEnviar.addEventListener("click", async () => {
+      if (!pedidoId) return;
+
+      if (!nota) {
+        mensagem.textContent = "Escolha de 1 a 5 estrelas.";
+        return;
+      }
+
+      botaoEnviar.disabled = true;
+      botaoEnviar.textContent = "ENVIANDO...";
+
+      const comentario =
+        document.getElementById("comentario").value.trim();
+
+      try {
+        const { data, error } = await supabaseClient.rpc(
+          "registrar_avaliacao_braza",
+          {
+            p_order_id: pedidoId,
+            p_estrelas: nota,
+            p_comentario: comentario || null
+          }
+        );
+
+        if (error) throw error;
+
+        if (typeof data !== "string" || !data.startsWith("BRAZA10-")) {
+          throw new Error("O cupom não foi retornado.");
+        }
+
+        cupomGerado = data;
+
+        document.getElementById("codigoCupom").textContent =
+          cupomGerado;
+
+        document.getElementById("resultado").style.display = "block";
+
+        document.getElementById("comentario").disabled = true;
+        estrelas.forEach(estrela => estrela.disabled = true);
+
+        botaoEnviar.style.display = "none";
+        mensagem.textContent = "❤️ Obrigado por avaliar a BRAZA BOA!";
+
+      } catch (erro) {
+        console.error(erro);
+
+        mensagem.textContent =
+          erro.message || "Não foi possível enviar sua avaliação.";
+
+        botaoEnviar.disabled = false;
+        botaoEnviar.textContent = "TENTAR NOVAMENTE";
+      }
+    });
+
+    document.getElementById("copiar").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(cupomGerado);
+        mensagem.textContent = "Cupom copiado! ❤️";
+      } catch (erro) {
+        mensagem.textContent = "Copie seu cupom: " + cupomGerado;
+      }
+    });
+
+    document.getElementById("compartilhar").addEventListener("click", async () => {
+      const texto =
+        "Ganhei 10% de desconto na BRAZA BOA! Meu cupom: " + cupomGerado;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Meu cupom BRAZA BOA",
+            text: texto
+          });
+        } catch (erro) {
+          console.log(erro);
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(texto);
+          mensagem.textContent = "Texto copiado para compartilhar!";
+        } catch (erro) {
+          mensagem.textContent = texto;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
