@@ -126,6 +126,15 @@ function removerItem(idx) {
 
 
 document.getElementById('btnWpp').onclick = function () {
+
+    const agora = new Date();
+    const hora = agora.getHours();
+
+    if (hora < 17 || hora >= 23) {
+        alert("🍖 A BRAZA BOA está fechada!\n\nNosso atendimento é todos os dias, das 17h às 23h.\nVolte durante nosso horário de funcionamento!");
+        return;
+    }
+  
     if (carrinho.length === 0) {
         alert("Seu carrinho está vazio!");
         return;
