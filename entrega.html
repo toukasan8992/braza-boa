@@ -537,7 +537,8 @@ document.querySelectorAll('input[name="pagamento"]').forEach(item => {
 atualizarCamposPagamento();
 
   // CONFIRMAÇÃO DOS DADOS
-  document.getElementById("formEntrega").addEventListener("submit", function(event) {
+  document.getElementById("formEntrega").addEventListener("submit",  async
+  function(event) {
     event.preventDefault();
 
     const agora = new Date();
@@ -608,6 +609,30 @@ if (pagamento.value === "pix" && cpf.length !== 11) {
 
       itens: itens
     };
+
+    
+    // SALVAR PEDIDO NO SUPABASE
+    const botaoConfirmar = document.getElementById("btnConfirmar");
+    botaoConfirmar.disabled = true;
+    botaoConfirmar.textContent = "Salvando pedido...";
+
+    const { data: pedidoId, error } =
+      await window.supabaseClient.rpc("criar_pedido_braza", {
+        p_pedido: dados
+      });
+
+    if (error || !pedidoId) {
+      console.error("Erro ao salvar pedido:", error);
+
+      alert("Não foi possível registrar seu pedido. Tente novamente.");
+
+      botaoConfirmar.disabled = false;
+      botaoConfirmar.textContent = "CONFIRMAR DADOS DA ENTREGA";
+      return;
+    }
+
+    dados.id = pedidoId;
+
 
     
 sessionStorage.setItem(
