@@ -262,6 +262,21 @@
 
 </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  window.BRAZA_SUPABASE_URL =
+    "https://rufwhwgvybwckzdcgegt.supabase.co";
+
+  window.BRAZA_SUPABASE_KEY =
+    "sb_publishable_-E2tR_0AMVIzGv7JBiGtNwR_vab7vt4";
+
+  window.supabaseClient = window.supabase.createClient(
+    window.BRAZA_SUPABASE_URL,
+    window.BRAZA_SUPABASE_KEY
+  );
+</script>
+
 <script>
   // ENDEREÇO DA LOJA
   const ENDERECO_LOJA =
