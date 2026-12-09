@@ -619,7 +619,7 @@ if (pagamento.value === "pix" && cpf.length !== 11) {
     if (error || !pedidoId) {
       console.error("Erro ao salvar pedido:", error);
 
-      alert("Não foi possível registrar seu pedido. Tente novamente.");
+      alert("Erro ao salvar: " + (error?.message || "ID do pedido não retornado"));
 
       botaoConfirmar.disabled = false;
       botaoConfirmar.textContent = "CONFIRMAR DADOS DA ENTREGA";
