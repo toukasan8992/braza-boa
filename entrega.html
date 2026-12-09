@@ -544,11 +544,7 @@ atualizarCamposPagamento();
     const agora = new Date();
 const hora = agora.getHours();
 
-if (hora < 17 || hora >= 23) {
-  alert("🍖 A BRAZA BOA está fechada!\n\nAtendemos todos os dias, das 17h às 23h.");
-  window.location.href = "index.html";
-  return;
-}
+// TESTE TEMPORÁRIO: horário liberado
 
     if (latitudeCliente === null || longitudeCliente === null) {
       alert("Compartilhe sua localização para calcular a entrega.");
