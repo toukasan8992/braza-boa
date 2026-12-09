@@ -145,5 +145,20 @@ document.getElementById('btnWpp').onclick = function () {
     window.location.href = "entrega.html";
 };
 
+function atualizarStatusLoja() {
+  const agora = new Date();
+  const hora = agora.getHours();
+
+  const aberto = hora >= 17 && hora < 23;
+
+  document.getElementById("statusLoja").innerText =
+    aberto
+      ? "● Aberto • Fecha às 23h"
+      : "● Fechado • Abre às 17h";
+}
+
+atualizarStatusLoja();
+setInterval(atualizarStatusLoja, 60000);
+
 montarCardapio();
 
