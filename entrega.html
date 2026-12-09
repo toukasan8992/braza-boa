@@ -525,6 +525,12 @@ atualizarCamposPagamento();
   document.getElementById("formEntrega").addEventListener("submit", function(event) {
     event.preventDefault();
 
+    if (latitudeCliente === null || longitudeCliente === null) {
+      alert("Compartilhe sua localização para calcular a entrega.");
+      document.getElementById("gpsBtn").focus();
+      return;
+    }
+    
     if (!itens.length) {
       alert("Seu carrinho está vazio.");
       return;
