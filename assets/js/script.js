@@ -138,8 +138,8 @@ document.getElementById('btnWpp').onclick = function () {
     }
 
     const total = carrinho.reduce((soma, item) => {
-        return soma + item.price * item.qtd;
-    }, 0);
+    return soma + item.price;
+}, 0);
 
     const pedido = {
         itens: carrinho,
