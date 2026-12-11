@@ -266,6 +266,35 @@ document.getElementById("btnConfirmPoint").onclick = () => {
 
   const ponto = selecionado ? selecionado.value : "Ao ponto";
 
+  const adicionais = [...complementosSelecionados];
+
+  const valorAdicionais = adicionais.reduce(
+    (soma, c) => soma + Number(c.price), 0
+  );
+
+  carrinho.push({
+    ...itemAtual,
+    base_price: Number(itemAtual.price),
+    price: Number(itemAtual.price) + valorAdicionais,
+    complements: adicionais,
+    ponto
+  });
+
+  itemAtual = null;
+  complementosSelecionados = [];
+
+  document.getElementById("pointModal").classList.remove("active");
+
+  atualizarCarrinho();
+};
+  if (!itemAtual) return;
+
+  const selecionado = document.querySelector(
+    'input[name="ponto"]:checked'
+  );
+
+  const ponto = selecionado ? selecionado.value : "Ao ponto";
+
   carrinho.push({
     ...itemAtual,
     ponto
@@ -306,6 +335,13 @@ function abrirCarrinho() {
     <div class="cart-row">
       <div>
         <strong>${item.name}</strong><br>
+        ${item.complements && item.complements.length ? `
+  <div style="color:#facc15;font-size:13px;margin-top:5px;">
+    ${item.complements.map(c =>
+      `+ ${c.name} (R$ ${Number(c.price).toFixed(2).replace(".", ",")})`
+    ).join("<br>")}
+  </div>
+` : ""}
         <small style="color:#a8a29e">
           Ponto: ${item.ponto} •
           R$ ${item.price.toFixed(2).replace(".", ",")}
