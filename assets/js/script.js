@@ -1,18 +1,18 @@
 const itensMenu = {
   jantinha: [
-    { id: 1, name: "Jantinha de Carne", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 14.90, img: "assets/img/carne-jantinha.png" },
-    { id: 2, name: "Jantinha de Frango", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 13.90, img: "" },
+    { id: 1, name: "Jantinha de Carne", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 15.90, img: "assets/img/carne-jantinha.png" },
+    { id: 2, name: "Jantinha de Frango", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 14.90, img: "" },
     { id: 3, name: "Jantinha de Coração", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 13.90, img: "assets/img/coracao-janta.png" },
-    { id: 4, name: "Jantinha de Frango c/ Bacon", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 15.90, img: "assets/img/frangocbacon-jantinha.png" },
+    { id: 4, name: "Jantinha de Frango c/ Bacon", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 16.90, img: "assets/img/frangocbacon-jantinha.png" },
     { id: 5, name: "Jantinha de Linguiça", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 14.90, img: "assets/img/linguiça-jantinha.png" },
-    { id: 11, name: "Jantinha de Tulipinha", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 13.90, img: "assets/img/tulipinha-janta.png" }
+    { id: 11, name: "Jantinha de Tulipinha", desc: "Vai arroz, mandioca cozida, vinagrete e farofa.", price: 15.90, img: "assets/img/tulipinha-janta.png" }
   ],
   espetinho: [
-    { id: 6, name: "Espetinho de Carne", desc: "Macio, com toque agridoce suave.", price: 10.90, img: "assets/img/carne.png" },
-    { id: 7, name: "Espetinho de Frango", desc: "Macio, com toque agridoce suave.", price: 10.90, img: "assets/img/frango.png" },
-    { id: 8, name: "Espetinho de Coração", desc: "Macio, com toque agridoce suave.", price: 9.99, img: "assets/img/coracao.png" },
-    { id: 9, name: "Espetinho de Frango c/ Bacon", desc: "Macio, com toque agridoce suave.", price: 12.90, img: "assets/img/frango c bacon.png" },
-    { id: 10, name: "Espetinho de Linguiça", desc: "Macio, com toque agridoce suave.", price: 10.90, img: "assets/img/linguiça.png" }
+    { id: 6, name: "Espetinho de Carne", desc: "Macio, com tempero suave.", price: 12.90, img: "assets/img/carne.png" },
+    { id: 7, name: "Espetinho de Frango", desc: "Macio, com tempero suave.", price: 11.90, img: "assets/img/frango.png" },
+    { id: 8, name: "Espetinho de Coração", desc: "Macio, com tempero suave.", price: 9.90, img: "assets/img/coracao.png" },
+    { id: 9, name: "Espetinho de Frango c/ Bacon", desc: "Macio, com tempero suave.", price: 13.90, img: "assets/img/frango c bacon.png" },
+    { id: 10, name: "Espetinho de Linguiça", desc: "Macio, com tempero suave.", price: 10.90, img: "assets/img/linguiça.png" }
   ]
 };
 
