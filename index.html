@@ -40,14 +40,16 @@
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" data-sec="jantinha">🍛 Jantinha</button>
-    <button class="tab-btn active" data-sec="jantinha">🍛 Jantinha Completa</button>
-    <button class="tab-btn" data-sec="espetinho">🍢 Espetinhos</button>
-    <button class="tab-btn" data-sec="bebidas">🥤 Bebidas</button>
-    <button class="tab-btn" data-sec="sobremesas">🍮 Sobremesas</button>
-    <button class="tab-btn" data-sec="sobre">🔥 Sobre Nós</button>
-  </div>
+  
+<div class="tabs">
+  <button class="tab-btn active" data-sec="jantinha">🍛 Jantinha</button>
+  <button class="tab-btn" data-sec="jantinha-completa">🍛 Jantinha Completa</button>
+  <button class="tab-btn" data-sec="espetinho">🍢 Espetinhos</button>
+  <button class="tab-btn" data-sec="bebidas">🥤 Bebidas</button>
+  <button class="tab-btn" data-sec="sobremesas">🍮 Sobremesas</button>
+  <button class="tab-btn" data-sec="sobre">🔥 Sobre Nós</button>
+</div>
+
 
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="drawer">
@@ -55,26 +57,30 @@
       <h3>MENU BRAZA BOA</h3>
       <button class="close-btn" id="btnCloseMenu">✕</button>
     </div>
-    <ul class="drawer-list">
-      <li><button class="active" data-sec="jantinha">🍛 Jantinha</button></li>
-      <li><button class="active" data-sec="jantinha">🍛 Jantinha Completo</button></li>
-      <li><button data-sec="espetinho">🍢 Espetinho</button></li>
-      <li><button data-sec="bebidas">🥤 Bebidas</button></li>
-      <li><button data-sec="sobremesas">🍮 Sobremesas</button></li>
-      <li><button data-sec="sobre">🔥 Sobre Nós</button></li>
-    </ul>
+    
+<ul class="drawer-list">
+  <li><button class="active" data-sec="jantinha">🍛 Jantinha</button></li>
+  <li><button data-sec="jantinha-completa">🍛 Jantinha Completa</button></li>
+  <li><button data-sec="espetinho">🍢 Espetinhos</button></li>
+  <li><button data-sec="bebidas">🥤 Bebidas</button></li>
+  <li><button data-sec="sobremesas">🍮 Sobremesas</button></li>
+  <li><button data-sec="sobre">🔥 Sobre Nós</button></li>
+</ul>
+
   </aside>
 
-  <div class="container">
-    <section id="jantinha" class="sec active">
-      <h2 class="sec-title">Jantinha</h2>
-      <div id="lista-jantinha"></div>
-    </section>
+  
+<div class="container">
 
-    <section id="jantinha" class="sec active">
-      <h2 class="sec-title">Jantinha Completa</h2>
-      <div id="lista-jantinha"></div>
-    </section>
+  <section id="jantinha" class="sec active">
+    <h2 class="sec-title">Jantinha</h2>
+    <div id="lista-jantinha"></div>
+  </section>
+
+  <section id="jantinha-completa" class="sec">
+    <h2 class="sec-title">Jantinha Completa</h2>
+    <div id="lista-jantinha-completa"></div>
+  </section>
 
     <section id="espetinho" class="sec">
       <h2 class="sec-title">Espetinho (Avulso)</h2>
