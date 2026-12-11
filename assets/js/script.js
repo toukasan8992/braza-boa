@@ -10,12 +10,62 @@ const db = window.supabase.createClient(
 let carrinho = [];
 let itemAtual = null;
 let todosProdutos = [];
+let todosComplementos = [];
+let complementosSelecionados = [];
 
 const secoesCardapio = {
   "Jantinha": "lista-jantinha",
   "Jantinha Completa": "lista-jantinha-completa",
   "Espetinhos": "lista-espetinho"
 };
+
+// CARREGAR COMPLEMENTOS DO SUPABASE
+async function carregarComplementos() {
+  const lista = document.getElementById("listaComplementos");
+
+  if (!lista) return;
+
+  lista.innerHTML = "Carregando complementos...";
+
+  const { data, error } = await db
+    .from("complements")
+    .select("*")
+    .eq("is_active", true)
+    .order("sort_order");
+
+  if (error) {
+    console.error("Erro ao carregar complementos:", error);
+    lista.innerHTML = "Não foi possível carregar os complementos.";
+    return;
+  }
+
+  todosComplementos = data || [];
+
+  if (todosComplementos.length === 0) {
+    lista.innerHTML = "Nenhum complemento disponível.";
+    return;
+  }
+
+  lista.innerHTML = todosComplementos.map(c => `
+    <label style="display:flex;align-items:center;gap:10px;margin:10px 0;">
+      <input
+        type="checkbox"
+        value="${c.id}"
+        onchange="selecionarComplemento('${c.id}')"
+      >
+
+      ${c.image_url ? `
+        <img
+          src="${encodeURI(c.image_url)}"
+          alt="${c.name}"
+          style="width:55px;height:55px;object-fit:cover;border-radius:8px;"
+        >
+      ` : ""}
+
+      <span>${c.name} — R$ ${Number(c.price).toFixed(2).replace(".", ",")}</span>
+    </label>
+  `).join("");
+}
 
 // CARREGAR PRODUTOS DO SUPABASE
 async function montarCardapio() {
