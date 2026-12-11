@@ -67,6 +67,37 @@ async function carregarComplementos() {
   `).join("");
 }
 
+// SELECIONAR COMPLEMENTOS
+function selecionarComplemento(id) {
+  const checkbox = document.querySelectorAll(
+    '#listaComplementos input[type="checkbox"]:checked'
+  );
+
+  if (checkbox.length > 4) {
+    const ultimo = document.querySelector(
+      `#listaComplementos input[value="${id}"]`
+    );
+
+    if (ultimo) ultimo.checked = false;
+
+    alert("Você pode escolher até 5 complementos.");
+    return;
+  }
+
+  complementosSelecionados = todosComplementos.filter(c =>
+    Array.from(checkbox).some(
+      cb => String(cb.value) === String(c.id)
+    )
+  );
+
+  const total = complementosSelecionados.reduce(
+    (soma, c) => soma + Number(c.price), 0
+  );
+
+  document.getElementById("totalComplementos").innerText =
+    `Adicionais: R$ ${total.toFixed(2).replace(".", ",")}`;
+}
+
 // CARREGAR PRODUTOS DO SUPABASE
 async function montarCardapio() {
   const secoes = Object.values(secoesCardapio);
@@ -210,6 +241,15 @@ function abrirPonto(id) {
   document.getElementById("modalTitle").innerText =
     itemAtual.name;
 
+  complementosSelecionados = [];
+
+document.querySelectorAll(
+  '#listaComplementos input[type="checkbox"]'
+).forEach(cb => cb.checked = false);
+
+document.getElementById("totalComplementos").innerText =
+  "Adicionais: R$ 0,00";
+
   document.getElementById("pointModal").classList.add("active");
 }
 
@@ -347,3 +387,4 @@ setInterval(atualizarStatusLoja, 60000);
 
 // INICIAR CARDÁPIO
 montarCardapio();
+carregarComplementos();
